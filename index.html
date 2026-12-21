@@ -103,7 +103,7 @@ details[open] summary::before{content:"– "}
 .hb{margin:0;color:var(--mute);font-size:14px}
 .ha{display:block;margin-top:12px;width:100%;height:42px;border:0;border-radius:12px;background:var(--amber);color:#111;font-weight:800}
 .ha:hover{background:var(--amber2)}.ha[hidden]{display:none}
-.stat{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;margin:22px 0 10px}
+.stat{display:grid;grid-template-columns:repeat(2,auto);justify-content:space-between;gap:8px;margin:22px 0 10px}
 .stat b{display:block;font:700 20px/1.15 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .stat span{font-size:12px;color:var(--mute)}
 .rough{display:flex;gap:10px;align-items:center;font-size:14px;margin-bottom:18px}
@@ -207,6 +207,39 @@ input.tgl:checked{background:var(--blue)}input.tgl:checked::after{transform:tran
 .hud .end{flex:none;border:0;border-radius:999px;background:var(--ink);color:var(--sheet);height:42px;padding:0 20px;font-weight:800}
 .hud .toast{margin-bottom:10px;padding:10px 12px;border-radius:12px;background:var(--amber);color:#111;font-weight:800;font-size:16px}
 .hud .toast small{display:block;font-weight:600;font-size:14px}
+.times{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:stretch;margin:12px 0 8px}
+.tc{border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.tc .k{font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;opacity:.7}
+.tc b{font:700 28px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;white-space:nowrap}.tc b small{font-size:14px;margin-left:2px;font-weight:700}
+.tc>small{font-size:13px;opacity:.75}
+.tc.lv{background:var(--amber);color:#111}.tc.ar{background:var(--blue);color:#fff}
+.tc .dl{font-style:normal;font-size:12px;font-weight:800;margin-top:6px;align-self:flex-start;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.12)}
+.tc.ar .dl{background:rgba(255,255,255,.22)}.tc .dl:empty{display:none}
+.tmid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mute);font-size:12px;font-weight:700;text-align:center;padding:0 2px}
+@keyframes flashb{0%{box-shadow:0 0 0 0 rgba(52,120,235,.0);transform:scale(1)}20%{box-shadow:0 0 0 5px rgba(52,120,235,.35);transform:scale(1.03)}100%{box-shadow:0 0 0 0 rgba(52,120,235,0);transform:scale(1)}}
+.tc.flash{animation:flashb .9s ease-out}
+.adj{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:var(--fill);font-size:14px;font-weight:600}
+.nudge2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.nudge2 button{height:48px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);border-radius:14px;font-weight:700;font-size:14px;transition:transform .08s,background .15s,color .15s}
+.nudge2 button span{font:800 18px 'Bricolage Grotesque',sans-serif;margin-right:2px}
+@media(hover:hover){.nudge2 button:hover{background:var(--ink);color:var(--sheet)}}.nudge2 button:active{transform:scale(.96);background:var(--amber);color:#111;border-color:var(--ink)}
+.rstb{width:100%;border:0;background:none;color:var(--blue);font-weight:800;padding:6px;text-decoration:underline;margin-bottom:6px}
+.res.flashr{animation:flashr .8s ease-out}@keyframes flashr{0%{opacity:.35}100%{opacity:1}}
+.mb{margin:0 0 12px}.mb .k{display:block;font-size:12px;font-weight:800;color:var(--mute);margin-bottom:6px;text-transform:uppercase;letter-spacing:.02em}
+.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1.5px solid var(--line);background:var(--sheet);border-radius:12px;height:40px;padding:0 14px;font-weight:700;font-size:14px;color:var(--ink);flex:1 1 0;min-width:84px}
+.pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.prio .seg{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:2px solid var(--ink);border-radius:14px;padding:0;gap:0;overflow:hidden}
+.prio .seg button{height:46px;border-radius:0;color:var(--ink);font-weight:700;font-size:15px;border-left:2px solid var(--ink);background:#fff}
+.prio .seg button:first-child{border-left:0}
+.prio .seg button.on{background:var(--blue2);color:#fff}
+.prio .seg button.on::before{content:"✓ ";font-weight:800}
+.prio .seg button:focus-visible{outline:3px solid var(--amber);outline-offset:-5px}
+.prio .seg button:focus:not(:focus-visible){outline:0}
+.tc.lv{background:var(--amber);color:#111}.tc.lv>small{opacity:.85;color:#111;font-weight:700}
+.tc.ar{background:var(--blue2);color:#fff}.tc.ar>small{opacity:1;font-weight:700}.tc.ar .k{opacity:.95}
+.tc.lv .dl{background:#111;color:#fff}.tc.ar .dl{background:#fff;color:var(--blue2)}
+.prio{margin:2px 0 10px}.prio .k{display:block;margin-bottom:6px}.prio p{margin:6px 2px 0;color:var(--mute);font-size:13px}
+.hud .hbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hud .end.alt{background:var(--fill);color:var(--ink)}
 .hud .lnk2{border:0;background:none;color:var(--blue);font-weight:800;padding:0;text-decoration:underline}
 body.driving .side,body.driving .dock,body.driving .player,body.driving .mfx,body.driving .mtop{display:none}
 body.driving .mapwrap{left:0}
@@ -275,15 +308,20 @@ body.empty .zoomctl{bottom:24px}
         <label id="lb-gas">Fill up every<select id="gas"><option value="200">200 miles</option><option value="250" selected>250 miles</option><option value="300">300 miles</option></select></label>
         <label>Weather tolerance<select id="tol"><option value="0">Avoid any rain or snow</option><option value="0.15" selected>Balanced</option><option value="0.3">Only avoid heavy</option></select></label>
       </div>
-      <p class="hint">Coffee is planned mid-morning, lunch around 12:30 and dinner around 6:30, wherever you are on the route.</p>
+      <div id="mblocks"></div>
+      <p class="hint">Meal stops are planned at the first good point on your route after the time you pick.</p>
     </details>
 
     <div class="res" id="res" aria-live="polite">
-      <div class="routes" id="routes" style="display:none"><div class="rh"><h2>Route options</h2><div class="seg" id="pref"><button data-p="fast">Faster</button><button data-p="bal" class="on">Balanced</button><button data-p="safe">Safer</button></div></div><p class="rsum" id="rsum"></p><div id="rlist"></div></div>
+      <div class="routes" id="routes" style="display:none"><div class="rh"><h2>Route options</h2></div><p class="rsum" id="rsum"></p><div id="rlist"></div></div>
+      <div class="prio"><span class="k">What matters most</span><div class="seg" id="pref"><button data-p="fast">Faster</button><button data-p="bal" class="on">Balanced</button><button data-p="safe">Safer</button></div><p id="prefn"></p></div>
       <div class="hero" id="hero"><p class="ht" id="ht"></p><p class="hb" id="hb"></p><button class="ha" id="bestbtn">Use this time</button></div>
       <div class="stat" id="sum"></div>
       <div class="rough" id="rough"></div>
-      <div class="dep"><div><span class="k">Leaving</span><div class="big" id="dt"></div><span id="dday"></span></div><div class="nudge"><button id="m30" aria-label="30 minutes earlier">−30 min</button><button id="p30" aria-label="30 minutes later">+30 min</button></div></div>
+      <div class="times" id="times"><div class="tc lv"><span class="k">Leave at</span><b id="dt"></b><small id="dday"></small><i class="dl" id="dlv"></i></div><div class="tmid"><span id="tdur"></span><svg viewBox="0 0 24 8" width="28" height="8"><path d="M0 4h22M18 1l4 3-4 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><div class="tc ar"><span class="k">Arrive by</span><b id="tarr"></b><small id="tarrd"></small><i class="dl" id="dar"></i></div></div>
+      <p class="adj" id="adj" hidden></p>
+      <div class="nudge2"><button id="m30" aria-label="Leave 30 minutes earlier"><span>−30</span> min earlier</button><button id="p30" aria-label="Leave 30 minutes later"><span>+30</span> min later</button></div>
+      <button class="rstb" id="rstb" hidden>Back to planned time</button>
       <h2>Along the way</h2>
       <ul class="stops" id="stops"></ul>
       <h2 id="bh">Breaks</h2>
@@ -379,7 +417,7 @@ const DT={sel:null,view:null,h:7,min:0,ap:0};
  $("#dp-d").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;if(b.dataset.n){DT.view=new Date(DT.view.getFullYear(),DT.view.getMonth()+ +b.dataset.n,1);cal()}else if(b.dataset.d){DT.sel=new Date(DT.view.getFullYear(),DT.view.getMonth(),+b.dataset.d);label();cal();setTimeout(()=>tog("d"),160)}});
  function tog(w){["d","t"].forEach(k=>{const o=k===w&&!$("#dp-"+k).classList.contains("open");$("#dp-"+k).classList.toggle("open",o);$("#dr-"+k).classList.toggle("open",o);$("#dr-"+k).setAttribute("aria-expanded",o);if(o&&k==="t")setW()});$(".trip").classList.toggle("dp",!!document.querySelector(".dtp.open"))}
  $("#dr-d").onclick=()=>tog("d");$("#dr-t").onclick=()=>tog("t");
- DT.sync=()=>{label();cal()};label();cal()})();
+ DT.sync=()=>{label();cal()};DT.close=()=>{["d","t"].forEach(k=>{$("#dp-"+k).classList.remove("open");$("#dr-"+k).classList.remove("open");$("#dr-"+k).setAttribute("aria-expanded",false)});$(".trip").classList.remove("dp")};label();cal()})();
 
 /* ---------- weather access ---------- */
 function liveGet(i,t,w){const L=LIVE,k=L.k[i],a=w===2?L.cc[k]:w?L.tp[k]:L.sev[k];let h=(base.getTime()+t*36e5-L.t0)/36e5;h=Math.max(0,Math.min(a.length-1.001,h));const f=Math.floor(h);return a[f]+(a[f+1]-a[f])*(h-f)}
@@ -445,19 +483,21 @@ function pickStops(R){const out=[{c:R.a,i:0}],sp=Math.max(90,R.D/6);let last=0;
 const BKN={bath:"Bathroom",coffee:"Coffee",lunch:"Lunch",dinner:"Dinner",gas:"Gas"},BKI={bath:"🚻",coffee:"☕",lunch:"🍴",dinner:"🍽️",gas:"⛽"},BKP=["dinner","lunch","coffee","gas","bath"];
 const bicon=b=>BKI[BKP.find(k=>b.k.includes(k))],bname=b=>b.k.map(k=>BKN[k]).join(" and "),bsum=T=>T.bk.reduce((s,b)=>s+b.d,0);
 S.bk={bath:true,coffee:false,lunch:false,dinner:false,gas:true};S.gasMi=250;
+S.bt={coffee:9,lunch:12.5,dinner:18.5};const BTO={coffee:[7,9,10.5],lunch:[11.5,12.5,13.5],dinner:[17.5,18.5,19.5]};
+const hm=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return((H+11)%12+1)+(m?":"+String(m).padStart(2,"0"):":00")+(H>=12?" PM":" AM")};
 function trip(dep,i0=0,fixed=null){const R=S.route,N=R.N,ds=R.D/N,A=new Float64Array(N+1),Dp=new Float64Array(N+1),br=[],bk=[];let t=dep,dr=0,mi=0,cf=-1,lu=-1,di=-1;A.fill(dep,0,i0+1);Dp.fill(dep,0,i0+1);const fx=fixed?new Map(fixed.filter(b=>b.i>i0).map(b=>[b.i,b])):null;
   for(let i=i0;i<N;i++){const v=wx(i,t),dt=ds/(S.vbase*(1-.45*v));t+=dt;dr+=dt;mi+=ds;A[i+1]=t;
     if(fx){const f=fx.get(i+1);if(f){bk.push({i:i+1,k:f.k,d:f.d,t0:t});t+=f.d;dr=0;br.push(i+1)}}else if(i+1<N-2){const ks=[],hr=((t%24)+24)%24,day=Math.floor(t/24);let d=0;
       if(S.bk.gas&&mi>=S.gasMi){ks.push("gas");d=Math.max(d,.17)}
       if(S.brk&&dr>=S.brk){ks.push("bath");d=Math.max(d,.25)}
-      if(S.bk.coffee&&cf!==day&&hr>=6&&hr<11&&dr>=1.25){ks.push("coffee");d=Math.max(d,.25);cf=day}
-      if(S.bk.lunch&&lu!==day&&hr>=12&&hr<15){ks.push("lunch");d=Math.max(d,.67);lu=day}
-      if(S.bk.dinner&&di!==day&&hr>=18&&hr<21){ks.push("dinner");d=Math.max(d,.75);di=day}
+      if(S.bk.coffee&&cf!==day&&hr>=S.bt.coffee&&hr<S.bt.coffee+3&&dr>=.75){ks.push("coffee");d=Math.max(d,.25);cf=day}
+      if(S.bk.lunch&&lu!==day&&hr>=S.bt.lunch&&hr<S.bt.lunch+3){ks.push("lunch");d=Math.max(d,.67);lu=day}
+      if(S.bk.dinner&&di!==day&&hr>=S.bt.dinner&&hr<S.bt.dinner+3){ks.push("dinner");d=Math.max(d,.75);di=day}
       if(ks.length){bk.push({i:i+1,k:ks,d,t0:t});t+=d;dr=0;if(ks.includes("gas"))mi=0;br.push(i+1)}}
     Dp[i+1]=t}
   return{A,Dp,br,bk,dur:A[N]-dep}}
 function buildCost(){const N=S.route.N;S.COST=[];S.ARR=[];for(let d=0;d<=288;d++){const T=trip(d/4);let s=0,mx=0,n=0;for(let i=0;i<=N;i+=2){const w=Math.max(0,(wx(i,T.A[i])-S.thr)/(1-S.thr));s+=w;n++;mx=Math.max(mx,w)}S.COST.push(s/n+.8*mx);S.ARR.push(T.A[N])}}
-function pickBest(){let b=-1;const i0=Math.round(S.dep0*4);for(let d=0;d<=288;d++){if(S.tmode=="leave"?(d<i0||d>i0+96):S.ARR[d]>S.target+1e-6)continue;if(b<0||S.COST[d]<S.COST[b]-1e-9)b=d}S.best=b}
+function pickBest(){let b=-1,bsc=1e9;const i0=Math.round(S.dep0*4);for(let d=0;d<=288;d++){if(S.tmode=="leave"?(d<i0||d>i0+96):S.ARR[d]>S.target+1e-6)continue;const sc=S.pref=="fast"?S.ARR[d]:S.pref=="safe"?S.COST[d]:S.ARR[d]+3*S.COST[d];if(b<0||sc<bsc-1e-6){b=d;bsc=sc}}{const k=Math.max(0,Math.min(288,i0)),sc=d=>S.pref=="fast"?S.ARR[d]:S.pref=="safe"?S.COST[d]:S.ARR[d]+3*S.COST[d],mg=S.pref=="fast"?.05:S.pref=="safe"?.04:.15;if(b>=0&&S.tmode=="leave"&&b!==k&&sc(k)-sc(b)<mg)b=k}S.best=b}
 
 const CARG='<ellipse cx="1.5" cy="2.5" rx="13" ry="27" fill="#000" opacity=".22"/><rect x="-11" y="-25" width="22" height="50" rx="9" fill="#3478eb" stroke="#fff" stroke-width="2"/><path d="M-8.5-9Q0-14 8.5-9L7.5-4H-7.5Z" fill="#1b2433"/><rect x="-7.5" y="-3" width="15" height="11" rx="3" fill="#f4c9a8" opacity=".55"/><path d="M-7.5 11H7.5L8.5 17Q0 19.5-8.5 17Z" fill="#1b2433"/><rect x="-9" y="-24" width="4.5" height="3" rx="1.5" fill="#ffe9a8"/><rect x="4.5" y="-24" width="4.5" height="3" rx="1.5" fill="#ffe9a8"/><rect x="-9" y="22" width="4.5" height="2.4" rx="1.2" fill="#e0262d"/><rect x="4.5" y="22" width="4.5" height="2.4" rx="1.2" fill="#e0262d"/>';
 function carPos(){const R=S.route,c=DR.on&&DR.pos?{i:DR.idx,t:DR.now()}:carAt(S.p),i=Math.max(0,Math.min(R.N-1,Math.floor(c.i))),f=Math.max(0,Math.min(1,c.i-i)),a=R.pts[i],b=R.pts[i+1],q=R.pts[Math.min(R.N,i+4)];
@@ -501,10 +541,10 @@ function svDraw(){const R=S.route,T=S.tr;if(!SV.W)return;if(!R||!T){svBase();ret
 function drawRadar(){const c=$("#rad"),d=devicePixelRatio||1;if(c.width!==Math.round(SV.W*d)){c.width=SV.W*d;c.height=SV.H*d}const x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,SV.W,SV.H);
   const st=9,t=viewT();for(let py=0;py<SV.H;py+=st)for(let px=0;px<SV.W;px+=st){const q=inv(px+st/2,py+st/2),v=fieldAt(q.lat,q.lon,t);if(v>.07){x.fillStyle=rgb(v,Math.min(.6,.16+v*.55));x.fillRect(px,py,st+1,st+1)}}}
 const svp=e=>{const r=$("#smap").getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-function svZoom(f,x=SV.W/2,y=SV.H/2){if(S.follow&&S.play){S.fz=Math.max(1,Math.min(10,S.fz*f));return}const q=inv(x,y),px=q.lon*SV.ky,py=-q.lat;SV.s=Math.max(8,Math.min(900,SV.s*f));SV.cx=px-(x-SV.W/2)/SV.s;SV.cy=py-(y-SV.H/2)/SV.s;svRender()}
+function svZoom(f,x=SV.W/2,y=SV.H/2){if(S.follow&&S.route&&(S.play||S.p>0||DR.on)){S.fz=Math.max(1,Math.min(10,S.fz*f));if(!S.play)followNow();return}const q=inv(x,y),px=q.lon*SV.ky,py=-q.lat;SV.s=Math.max(8,Math.min(900,SV.s*f));SV.cx=px-(x-SV.W/2)/SV.s;SV.cy=py-(y-SV.H/2)/SV.s;svRender()}
 $("#sv").addEventListener("wheel",e=>{e.preventDefault();const[x,y]=svp(e);svZoom(e.deltaY<0?1.18:.85,x,y)},{passive:false});
 let drag=null;let SVd={x:0,y:0};$("#sv").addEventListener("click",e=>{if(Math.hypot(e.clientX-SVd.x,e.clientY-SVd.y)>5)return;const t=document.elementsFromPoint(e.clientX,e.clientY).find(x=>x.dataset&&x.dataset.alt!=null);if(t)selectRoute(+t.dataset.alt)});
-$("#sv").onpointerdown=e=>{SVd={x:e.clientX,y:e.clientY};if(S.play){S.follow=false;syncFollow()}drag={x:e.clientX,y:e.clientY,cx:SV.cx,cy:SV.cy};$("#sv").setPointerCapture(e.pointerId)};
+$("#sv").onpointerdown=e=>{SVd={x:e.clientX,y:e.clientY};if(S.follow&&!DR.on&&(S.play||S.p>0)){S.follow=false;syncFollow()}drag={x:e.clientX,y:e.clientY,cx:SV.cx,cy:SV.cy};$("#sv").setPointerCapture(e.pointerId)};
 $("#sv").onpointermove=e=>{if(!drag)return;SV.cx=drag.cx-(e.clientX-drag.x)/SV.s;SV.cy=drag.cy-(e.clientY-drag.y)/SV.s;svRender()};
 $("#sv").onpointerup=()=>drag=null;
 
@@ -533,7 +573,7 @@ function gCarUpdate(){if(!GM.car)return;const cp=carPos();GM.car.position={lat:c
 const GR={ov:null,cells:null,w:0,h:0,n:0,tm:0};
 function gRadarInit(){const ov=new google.maps.OverlayView();ov.onAdd=()=>{};ov.onRemove=()=>{};ov.draw=()=>{};ov.setMap(GM.map);GR.ov=ov;
   GM.map.addListener("bounds_changed",()=>{GR.cells=null;clearTimeout(GR.tm);GR.tm=setTimeout(gRadar,140)});
-  GM.map.addListener("dragstart",()=>{if(S.play){S.follow=false;syncFollow()}})}
+  GM.map.addListener("dragstart",()=>{if(S.follow&&!DR.on&&(S.play||S.p>0)){S.follow=false;syncFollow()}})}
 function gRadar(){if(S.mode!=="google"||!GR.ov||!S.route||!S.tr)return;if(S.play&&(GR.n=(GR.n+1)%6))return;const pj=GR.ov.getProjection();if(!pj)return;
   const c=$("#grad"),r=c.parentElement.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);
   if(!GR.cells||GR.w!==r.width||GR.h!==r.height){const cells=[];for(let py=0;py<r.height;py+=12)for(let px=0;px<r.width;px+=12){const ll=pj.fromContainerPixelToLatLng(new google.maps.Point(px+6,py+6));if(ll)cells.push(px,py,ll.lat(),ll.lng())}GR.cells=cells;GR.w=r.width;GR.h=r.height;c.width=Math.round(r.width*d);c.height=Math.round(r.height*d)}
@@ -587,13 +627,22 @@ function carAt(p){const T=S.tr,N=S.route.N,t=T.A[0]+p*(T.A[N]-T.A[0]);let i=0;wh
 function setDep(d){S.dep=Math.max(0,Math.min(72,d));S.p=0;S.play=false;S.hd=null;update()}
 function update(){const R=S.route,N=R.N,T=S.tr=trip(S.dep),A=T.A;if(S.alts.length>1){evalRoutes(S.dep);renderRoutes()}else $("#routes").style.display="none";
   const dd=Math.floor(S.dep/24),f=fmt(S.dep).split(" ");$("#dt").innerHTML=`${f[0]}<small>${f[1]}</small>`;$("#dday").textContent=dowL(S.dep);
+  {const aa=A[N],fa=fmt(aa).split(" "),b0=S.base0||{dep:S.dep,arr:aa},sg=x=>(x>0?"+":"−")+fd(Math.abs(x)),pv=S.pv;
+   $("#tarr").innerHTML=`${fa[0]}<small>${fa[1]}</small>`;$("#tarrd").textContent=dowL(aa);$("#tdur").textContent=fd(T.dur);
+   const dl=S.dep-b0.dep,da=aa-b0.arr;$("#dlv").textContent=Math.abs(dl)>.01?sg(dl):"";$("#dar").textContent=Math.abs(da)>.01?sg(da):"";
+   $("#rstb").hidden=Math.abs(dl)<.01;
+   const adj=$("#adj");if(pv&&Math.abs(S.dep-pv.dep)>.01){const dd2=aa-pv.arr;adj.hidden=false;adj.innerHTML=`Leaving <b>${fd(Math.abs(S.dep-pv.dep))} ${S.dep>pv.dep?"later":"earlier"}</b> → you arrive <b>${Math.abs(dd2)<.01?"at the same time":fd(Math.abs(dd2))+(dd2>0?" later":" earlier")}</b>${Math.abs(dd2-(S.dep-pv.dep))>.05?`, because of weather and breaks`:""}.`;
+     $$("#times .tc").forEach(e=>{e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")})}
+   S.pv={dep:S.dep,arr:aa}}
   let wv=0,wi=0;for(let i=0;i<=N;i++){const v=wx(i,A[i]);if(v>wv){wv=v;wi=i}}
   const free=R.D/S.vbase+bsum(T),delay=T.dur-free,wp=R.pts[wi],wTm=wT(wi,A[wi]);
-  $("#res").classList.add("on");$("#sum").innerHTML=`<div><b>${Math.round(R.D)} mi</b><span>Distance</span></div><div><b>${fd(T.dur)}</b><span>${delay>.1?fd(delay)+" lost to weather":"Drive time"}</span></div><div><b>${fmt(A[N],Math.floor(A[N]/24)!==dd)}</b><span>Arrive</span></div>`;
+  $("#res").classList.add("on");$("#sum").innerHTML=`<div><b>${Math.round(R.D)} mi</b><span>Distance</span></div><div><b>${fd(T.dur)}</b><span>${delay>.1?fd(delay)+" lost to weather":"Drive time"}</span></div>`;
   $("#rough").innerHTML=wv<.1?`<span class="sw" style="background:${rgs(0)}"></span><span>Clear the whole way.</span>`:`<span class="sw" style="background:${rgs(wv)}"></span><span><b>${lbl(wv,wTm)}</b> near ${esc(nearC(wp).s)} around ${fmt(A[wi],1)}.</span>`;
   const I=[];
-  if(S.best>=0){const cur=S.COST[Math.min(288,Math.round(S.dep*4))],bt=S.best/4,same=S.best===Math.round(S.dep*4),pc=Math.round((1-S.COST[S.best]/cur)*100);
-    I.push({c:rgs(0),t:same?"You’re leaving at the smoothest time":`Leave ${fmt(bt,1)} instead`,b:same?(S.tmode=="arrive"?"It’s the best option that still gets you there on time.":"It’s the best start in the next 24 hours."):`${Math.max(0,pc)}% less bad weather on the way${S.tmode=="arrive"?", and you still arrive on time":""}.`,a:same?"":"Use this time",f:()=>{setDep(bt);S.start=Math.max(0,Math.min(TMAX-S.len,bt-S.len/3));draw()}})}
+  if(S.best>=0){const ci=Math.min(288,Math.round(S.dep*4)),cur=S.COST[ci],bt=S.best/4,same=S.best===ci,pc=cur>0?Math.round((1-S.COST[S.best]/cur)*100):0,ea=S.ARR[ci]-S.ARR[S.best],P=S.pref;
+    const goal=P=="fast"?"fastest":P=="safe"?"smoothest":"best balanced";
+    const gain=P=="fast"?(ea>.01?`Arrive ${fd(ea)} earlier${S.tmode=="arrive"?", still on time":""}.`:"Arrive earlier."):P=="safe"?`${pc>=3?pc+"% less bad weather on the way":"Calmer weather along the route"}${S.tmode=="arrive"?", and you still arrive on time":""}.`:`${Math.max(0,pc)}% less bad weather${ea>.01?`, arriving ${fd(ea)} earlier`:ea<-.01?`, arriving ${fd(-ea)} later`:""}.`;
+    I.push({c:rgs(0),t:same?`You’re leaving at the ${goal} time`:`Leave ${fmt(bt,1)} instead`,b:same?(S.tmode=="arrive"?"It’s the best option that still gets you there on time.":"It’s the best start in the next 24 hours for this priority."):gain,a:same?"":"Use this time",f:()=>{setDep(bt);S.start=Math.max(0,Math.min(TMAX-S.len,bt-S.len/3));draw()}})}
   else I.push({c:rgs(.8),t:"No departure gets you there on time",b:"Weather slows every option past your deadline. Try a later arrival."});
   if(S.tmode=="arrive"){const sl=S.target-A[N];I.push({c:rgs(sl>=0?0:.8),t:sl>=0?`You arrive ${fd(sl)} early`:`You miss your deadline by ${fd(-sl)}`,b:sl>=0?"That leaves a buffer for traffic and fuel.":"Leave earlier to make it."})}
   if(delay>.1)I.push({c:rgs(.5),t:`Weather costs you ${fd(delay)}`,b:`The slowest stretch is near ${esc(nearC(wp).s)} around ${fmt(A[wi],1)}.`});
@@ -609,10 +658,12 @@ function update(){const R=S.route,N=R.N,T=S.tr=trip(S.dep),A=T.A;if(S.alts.lengt
   mapUpdate();draw();syncPlay();readout()}
 $("#bestbtn").onclick=()=>{if(S.best>=0){const bt=S.best/4;setDep(bt);S.start=Math.max(0,Math.min(TMAX-S.len,bt-S.len/3));draw()}};
 $("#m30").onclick=()=>setDep(S.dep-.5);$("#p30").onclick=()=>setDep(S.dep+.5);
+$("#rstb").onclick=()=>{if(S.base0){S.pv=null;setDep(S.base0.dep);$("#adj").hidden=true}};
+function flashRes(){const r=$("#res");r.classList.remove("flashr");void r.offsetWidth;r.classList.add("flashr");$$("#times .tc").forEach(e=>{e.classList.remove("flash");void e.offsetWidth;e.classList.add("flash")})}
 
 /* ---------- playback, follow camera, readout ---------- */
 S.spd=1;S.follow=true;S.fz=2.6;S.fx=true;
-const DURB=26000;let lt=0;
+const durb=()=>Math.max(22000,Math.min(80000,(S.route?S.route.D:300)*55));let lt=0;
 function wicon(k,n){const C='<path d="M6.5 15h10.2a3.8 3.8 0 0 0 .5-7.57A5.3 5.3 0 0 0 7.2 8.2 3.4 3.4 0 0 0 6.5 15z" fill="#e9eef7" stroke="#8a97ad" stroke-width="1.2"/>';
  const o={clear:n?'<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z" fill="#cdd6ff" stroke="#94a3b8" stroke-width="1.3"/>':'<circle cx="12" cy="12" r="4.2" fill="#f5c518"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" stroke="#f5c518" stroke-width="1.6" stroke-linecap="round"/>',
  cloud:C,fog:'<path d="M4 9h16M6 13h13M4 17h16" stroke="#8a97ad" stroke-width="1.8" stroke-linecap="round"/>',
@@ -629,21 +680,24 @@ function syncToggles(){$("#tfx").classList.toggle("on",S.fx);$("#tfx").setAttrib
 function syncFollow(){$("#tfl").classList.toggle("on",S.follow);$("#tfl").setAttribute("aria-pressed",S.follow)}
 function doFollow(){if(!S.follow||!S.route)return;const cp=carPos();
  if(S.mode==="google"&&GM.map){GM.map.setCenter({lat:cp.lat,lng:cp.lon})}
- else{const q=[cp.lon*SV.ky,-cp.lat],tz=SV.s0*S.fz;const pd=pads(),ox=(pd.l-pd.r)/2,oy=(pd.t-pd.b)/2,tx=q[0]-ox/SV.s,ty=q[1]-oy/SV.s;SV.cx+=(tx-SV.cx)*.18;SV.cy+=(ty-SV.cy)*.18;SV.s+=(tz-SV.s)*.08}}
-function startFollowZoom(){if(S.mode==="google"&&GM.map&&S.follow&&GM.map.getZoom()<7)GM.map.setZoom(7)}
+ else{const q=[cp.lon*SV.ky,-cp.lat],tz=SV.s0*S.fz;const pd=pads(),ox=(pd.l-pd.r)/2,oy=(pd.t-pd.b)/2,tx=q[0]-ox/SV.s,ty=q[1]-oy/SV.s;SV.cx+=(tx-SV.cx)*.25;SV.cy+=(ty-SV.cy)*.25;SV.s+=(tz-SV.s)*.12}}
+function startFollowZoom(){if(S.mode==="google"&&GM.map&&S.follow&&GM.map.getZoom()<8)GM.map.setZoom(8)}
+let fa=0;function followNow(){/* jump the camera onto the car, then glide with it */
+  if(!S.route)return;cancelAnimationFrame(fa);const t0=performance.now();if(S.mode==="google"&&GM.map){startFollowZoom();const cp=carPos();GM.map.panTo({lat:cp.lat,lng:cp.lon});return}
+  const go=ts=>{doFollow();svRender();if(ts-t0<1100&&S.follow&&!S.play)fa=requestAnimationFrame(go)};go(t0)}
 function fitView(){if(S.mode==="google"&&GM.map)gFit();else{svFit();svRender()}}
 let ff=0;
-function tick(ts){if(!S.play)return;const dt=Math.min(80,ts-lt);lt=ts;S.p=Math.min(1,S.p+dt*S.spd/DURB);doFollow();
+function tick(ts){if(!S.play)return;const dt=Math.min(80,ts-lt);lt=ts;S.p=Math.min(1,S.p+dt*S.spd/durb());doFollow();
  if(S.mode==="google")gCarUpdate();else if((ff^=1))svRender();
  draw();readout();$("#scrub").value=Math.round(S.p*1000);
  if(S.p<1)requestAnimationFrame(tick);else{S.play=false;S.p=.9999;S.follow=S.follow;fitView();mapUpdate();syncPlay();readout()}}
 function togglePlay(){if(!S.route)return;if(S.play){S.play=false;syncPlay();return}
  if(S.p>.998)S.p=0;if(S.p<=0)S.p=.001;S.play=true;S.hd=null;if(S.follow){startFollowZoom();if(S.mode!=="google"){SV.s=SV.s0}}lt=performance.now();syncPlay();requestAnimationFrame(tick)}
 $("#play").onclick=togglePlay;$("#pp").onclick=togglePlay;
-$("#scrub").oninput=e=>{if(!S.route)return;S.p=Math.max(.001,+e.target.value/1000);S.hd=null;if(S.follow)doFollow();mapUpdate();draw();readout();syncPlay()};
+$("#scrub").oninput=e=>{if(!S.route)return;S.p=Math.max(.001,+e.target.value/1000);S.hd=null;if(S.follow){doFollow();if(S.mode!=="google")svRender()}mapUpdate();draw();readout();syncPlay()};
 $$("#spd button").forEach(b=>b.onclick=()=>{S.spd=+b.dataset.s;$$("#spd button").forEach(x=>x.classList.toggle("on",x===b))});
 $("#tfx").onclick=()=>{S.fx=!S.fx;syncToggles()};
-$("#tfl").onclick=()=>{S.follow=!S.follow;syncFollow();if(S.follow&&S.play)startFollowZoom();else if(!S.follow&&!S.play)fitView()};
+$("#tfl").onclick=()=>{S.follow=!S.follow;syncFollow();if(S.follow){if(S.p<=0&&!S.play)S.p=.001;S.fz=Math.max(S.fz,2.6);followNow();if(!S.play)syncPlay()}else if(!S.play)fitView()};
 
 /* ---------- search fields ---------- */
 async function suggest(q){q=q.trim();if(q.length<2)return[];
@@ -668,9 +722,11 @@ $("#go").onclick=plan;
 
 /* ---------- plan ---------- */
 /* ---------- break preferences ---------- */
+function renderMeals(){const el=$("#mblocks");el.innerHTML=["coffee","lunch","dinner"].filter(k=>S.bk[k]).map(k=>`<div class="mb" data-k="${k}"><span class="k">${BKI[k]} ${BKN[k]} around</span><div class="pills">${BTO[k].map(h=>`<button type="button" class="pill${S.bt[k]===h?" on":""}" data-h="${h}">${hm(h)}</button>`).join("")}</div></div>`).join("")}
+$("#mblocks").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;const k=b.closest(".mb").dataset.k;S.bt[k]=+b.dataset.h;renderMeals();applyBreaks()};
 function readBreaks(){S.brk=S.bk.bath?+$("#brk").value:0;S.gasMi=+$("#gas").value;S.thr=+$("#tol").value}
 function applyBreaks(){readBreaks();if(!S.route)return;S.rid++;S.ver++;if(S.alts.length>1)evalRoutes(S.dep);buildCost();pickBest();S.tr=trip(S.dep);update();size()}
-$("#bchips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;S.bk[k]=!S.bk[k];b.classList.toggle("on",S.bk[k]);$("#lb-bath").style.display=S.bk.bath?"":"none";$("#lb-gas").style.display=S.bk.gas?"":"none";applyBreaks()};
+$("#bchips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.dataset.k;S.bk[k]=!S.bk[k];b.classList.toggle("on",S.bk[k]);$("#lb-bath").style.display=S.bk.bath?"":"none";$("#lb-gas").style.display=S.bk.gas?"":"none";renderMeals();applyBreaks()};renderMeals();
 ["brk","gas","tol"].forEach(id=>$("#"+id).onchange=applyBreaks);
 /* ---------- route options ---------- */
 S.pref="bal";S.alts=[];S.ri=0;
@@ -693,8 +749,14 @@ function selectRoute(i){if(!S.alts[i])return;S.ri=i;useRoute(S.alts[i],true);S.r
   if(S.tmode=="arrive"){let d=Math.max(0,S.target-S.route.D/S.vbase);for(let k=0;k<6;k++)d=Math.max(0,S.target-trip(d).dur);S.dep=S.dep0=Math.min(72,Math.floor(d*4)/4)}
   buildCost();pickBest();S.tr=trip(S.dep);if(S.mode==="google"&&GM.map)gDraw();else{svFit();if(S.gok&&GM.map)gDraw()}update();size()}
 $("#rlist").onclick=e=>{const b=e.target.closest(".rc");if(b)selectRoute(+b.dataset.i)};
-$("#pref").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.pref=b.dataset.p;$$("#pref button").forEach(x=>x.classList.toggle("on",x===b));if(S.alts.length>1){evalRoutes(S.dep);selectRoute(recIdx())}};
-async function plan(){const btn=$("#go");btn.disabled=true;btn.textContent="Planning";err("");
+const PN={fast:"Picks the route and start time that get you there soonest, even through some weather.",bal:"Trades a little time for a lot less bad weather.",safe:"Picks the route and start time with the least rain and snow, even if it takes longer."};
+function syncPref(){$$("#pref button").forEach(x=>x.classList.toggle("on",x.dataset.p===S.pref));$("#prefn").textContent=PN[S.pref]}
+$("#pref").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.pref=b.dataset.p;syncPref();if(!S.route)return;
+  S.pv=null;if(S.alts.length>1){evalRoutes(S.dep0);const ri=recIdx();if(ri!==S.ri){selectRoute(ri);if(S.best>=0)setDep(S.best/4);flashRes();return}}
+  buildCost();pickBest();if(S.best>=0)setDep(S.best/4);flashRes()};
+syncPref();
+async function plan(){const btn=$("#go");btn.disabled=true;btn.textContent="Planning";err("");DT.close();try{document.activeElement&&document.activeElement.blur()}catch(e){}
+  if(S.play){S.play=false}S.pv=null;$("#adj").hidden=true;$("#res").classList.remove("on");
   try{
     const a=await resolve($("#from")),b=await resolve($("#to"));
     if(!a||!b)throw new Error("Choose a starting point and a destination from the suggestions.");
@@ -708,10 +770,11 @@ async function plan(){const btn=$("#go");btn.disabled=true;btn.textContent="Plan
     if(S.alts.length>1){evalRoutes(S.tmode=="arrive"?Math.max(0,t-R.D/S.vbase):t);const ri=recIdx();S.ri=ri;useRoute(S.alts[ri]);R=S.route}
     S.stops=pickStops(R);document.body.classList.remove("empty");
     let dep=t;if(S.tmode=="arrive"){S.target=t;dep=Math.max(0,t-R.D/S.vbase);for(let k=0;k<6;k++)dep=Math.max(0,t-trip(dep).dur);dep=Math.floor(dep*4)/4}
-    dep=Math.min(72,dep);S.dep=S.dep0=dep;buildCost();pickBest();S.tr=trip(dep);
+    dep=Math.min(72,dep);S.dep=S.dep0=dep;buildCost();pickBest();S.tr=trip(dep);S.base0={dep,arr:S.tr.A[S.route.N]};S.pv=null;
     if(S.mode==="google")gDraw();else{svFit();if(S.gok&&GM.map)gDraw()}
     const len=S.tr.dur>4?36:12;S.len=len;S.start=Math.max(0,Math.min(TMAX-len,dep-2));setLen(len,S.start+len/2);
-    chip();update();size()
+    chip();update();size();
+    if(matchMedia("(max-width:999px)").matches){const r=$("#res");setTimeout(()=>{try{r.scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}},60)}else setTimeout(()=>{try{$("#res").scrollIntoView({behavior:"smooth",block:"nearest"})}catch(e){}},60)
   }catch(e){console.warn(e);err(e.message||"Something went wrong. Try again.")}
   finally{btn.disabled=false;btn.textContent="Plan trip"}}
 wire("from");wire("to");
@@ -734,7 +797,7 @@ function notify(title,body){DR.toast={title,body,at:Date.now()};renderHud();
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
 function snap(la,lo){const R=S.route,from=DR.on&&DR.idx>10?DR.idx-10:0;let bi=from,bd=1e9;for(let i=from;i<=R.N;i++){const d=hav({lat:la,lon:lo},R.pts[i]);if(d<bd){bd=d;bi=i}}return{i:bi,d:bd}}
 function gShow(){if(GM.bm)GM.bm.forEach(m=>m.content.classList.toggle("show",!!(DR.on&&DR.nb&&DR.nb.b.i===+m.content.dataset.i)))}
-function driveStep(){if(!DR.on||!S.route)return;const R=S.route,N=R.N,i0=DR.idx,t0=DR.now();
+function driveStep(){if(!DR.on||!S.route)return;if(!DR.sim&&!DR.pos){renderHud();return}const R=S.route,N=R.N,i0=DR.idx,t0=DR.now();
   if(!DR.off&&(N-i0)*R.D/N<.3){notify("You’ve arrived","Driving mode is finished.");stopDriving();return}
   DR.tr=trip(t0,i0,S.tr.bk);const A=DR.tr.A;DR.v0=wx(i0,t0);DR.T0=wT(i0,t0);DR.c0=sevc(DR.v0);DR.ah=null;
   for(let j=i0+1;j<=N&&A[j]-t0<=3;j++){const v=wx(j,A[j]),c=sevc(v);if(c!==DR.c0){DR.ah={j,v,c,T:wT(j,A[j]),min:(A[j]-t0)*60};break}}
@@ -743,14 +806,15 @@ function driveStep(){if(!DR.on||!S.route)return;const R=S.route,N=R.N,i0=DR.idx,
   if(S.al.breaks&&DR.nb&&DR.nb.min<=S.lead){const b=DR.nb.b,v=wx(b.i,b.t0);fire("b"+b.i+b.k.join(),`${bname(b)} stop in ${Math.max(1,Math.round(DR.nb.min))} min`,`Near ${nearC(R.pts[b.i]).s} around ${fmt(b.t0)}. Weather there: ${lbl(v,wT(b.i,b.t0)).toLowerCase()}.`)}
   if(S.al.weather&&DR.ah&&DR.ah.min<=S.lead){const a=DR.ah,w=a.c>DR.c0;fire("w"+a.j+":"+a.c,w?`${lbl(a.v,a.T)} ahead`:"Clearing up ahead",`In about ${Math.max(1,Math.round(a.min))} min near ${nearC(R.pts[a.j]).s}.`)}
   gShow();if(S.mode!=="google")svRender();renderHud()}
-function renderHud(){const h=$("#hud");if(!DR.on){h.hidden=true;return}h.hidden=false;const R=S.route;if(!DR.tr)return;let nx;
+function renderHud(){const h=$("#hud");if(!DR.on){h.hidden=true;return}h.hidden=false;const R=S.route;
+  if(!DR.tr){const e=DR.err;h.innerHTML=e?`<div class="nx">${esc(e.t)}</div><div class="sub">${esc(e.b)}</div><div class="hbtns"><button class="end" id="hretry">Try again</button><button class="end alt" id="hsim">Simulated drive</button><button class="end alt" id="hend">Close</button></div>`:`<div class="nx">Finding your location…</div><div class="sub">Allow location access if your phone asks. Driving mode starts as soon as we have a fix.</div><div class="hbtns"><button class="end alt" id="hsim">Simulated drive instead</button><button class="end alt" id="hend">Cancel</button></div>`;return}let nx;
   if(DR.off)nx=`<div class="nx">Off route</div><div class="sub">You’re ${Math.round(DR.off)} mi from the route. <button class="lnk2" id="rrt">Re-route from here</button></div>`;
   else if(DR.nb){const b=DR.nb.b;nx=`<div class="nx">${bicon(b)} ${bname(b)} in ${fmtMi(DR.nb.mi)}</div><div class="sub">Near ${esc(nearC(R.pts[b.i]).s)} · ${fmt(b.t0)} · ${Math.round(b.d*60)} min stop</div>`}
   else nx=`<div class="nx">No breaks ahead</div><div class="sub">${fmtMi((R.N-DR.idx)*R.D/R.N)} to go</div>`;
   const ah=DR.ah,ahead=ah?`<b>${ah.c>DR.c0?lbl(ah.v,ah.T):"Clearing up"} in ${Math.max(1,Math.round(ah.min))} min</b><small>near ${esc(nearC(R.pts[ah.j]).s)}</small>`:`<b>Steady ahead</b><small>No change for 3 hours</small>`;
   h.innerHTML=(DR.toast&&Date.now()-DR.toast.at<45000?`<div class="toast">${esc(DR.toast.title)}<small>${esc(DR.toast.body)}</small></div>`:"")+nx+`<div class="hr"><div class="cell"><small>Now</small><b>${lbl(DR.v0,DR.T0)}, ${DR.T0}°F</b></div><div class="cell"><small>Ahead</small>${ahead}</div></div><div class="ft"><span>Arrive <b>${fmt(DR.eta,Math.floor(DR.eta/24)!==Math.floor(DR.now()/24))}</b> · ${fd(DR.eta-DR.now())} left<small class="sub" style="display:block">Updated ${new Date(DR.upd).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}${DR.sim?" · simulated drive":""}</small></span><button class="end" id="hend">End</button></div>`}
-$("#hud").onclick=e=>{if(e.target.closest("#hend"))stopDriving();else if(e.target.closest("#rrt"))reroute()};
-function onPos(p){const c=p.coords,s=snap(c.latitude,c.longitude);DR.pos={lat:c.latitude,lon:c.longitude};DR.idx=s.i;DR.off=s.d>3?s.d:0;driveStep()}
+$("#hud").onclick=e=>{if(e.target.closest("#hend"))stopDriving();else if(e.target.closest("#hsim")){stopDriving(true);startDriving(true)}else if(e.target.closest("#hretry")){stopDriving(true);startDriving(false)}else if(e.target.closest("#rrt"))reroute()};
+function onPos(p){DR.err=null;const c=p.coords,s=snap(c.latitude,c.longitude);DR.pos={lat:c.latitude,lon:c.longitude};DR.idx=s.i;DR.off=s.d>3?s.d:0;driveStep()}
 function simStep(){const T=S.tr,R=S.route,N=R.N;DR.se+=.03;const p=Math.min(1,DR.se/(T.A[N]-T.A[0])),c=carAt(p),i=Math.floor(c.i),f=c.i-i,a=R.pts[i],b=R.pts[Math.min(N,i+1)];
   DR.pos={lat:a.lat+(b.lat-a.lat)*f,lon:a.lon+(b.lon-a.lon)*f};DR.idx=Math.min(N,Math.round(c.i));if(p>=1){stopDriving();return}driveStep()}
 async function keepAwake(){try{if(S.al.wake&&navigator.wakeLock&&DR.on&&!DR.wl){DR.wl=await navigator.wakeLock.request("screen");DR.wl.addEventListener("release",()=>{DR.wl=null})}}catch(e){}}
@@ -762,14 +826,16 @@ async function refreshLive(){if(!DR.on||DR.sim)return;
 async function reroute(){if(!DR.pos)return;const n=new Date();$("#from").value="My location";$("#from").place={n:"My location",s:"My location",lat:DR.pos.lat,lon:DR.pos.lon,exact:true};
   DT.sel=new Date(n.getFullYear(),n.getMonth(),n.getDate());DT.h=((n.getHours()+11)%12)+1;DT.ap=n.getHours()>=12?1:0;DT.min=(Math.round(n.getMinutes()/5)*5)%60;DT.sync();S.tmode="leave";
   const pos=DR.pos;await plan();DR.pos=pos;DR.fired.clear();DR.idx=0;DR.off=0;DR.upd=Date.now();driveStep()}
-async function startDriving(sim){if(!S.route){drvMsg("Plan a trip first.");return}
+function startDriving(sim){if(!S.route){drvMsg("Plan a trip first.");return}
   if(!sim&&!navigator.geolocation){drvMsg("This device can’t share its location. Try a simulated drive.");return}
-  if(S.al.notify&&"Notification" in window&&Notification.permission==="default"){try{await Notification.requestPermission()}catch(e){}}
-  stopDriving(true);Object.assign(DR,{on:true,sim,pos:null,fired:new Set(),toast:null,se:0,idx:0,off:0,upd:Date.now(),tr:null});
-  document.body.classList.add("driving");setSheet(false);S.play=false;S.follow=true;S.fz=3.2;syncFollow();
+  stopDriving(true);Object.assign(DR,{on:true,sim,pos:null,fired:new Set(),toast:null,se:0,idx:0,off:0,upd:Date.now(),tr:null,err:null});
+  /* geolocation must be requested synchronously inside the tap, or iOS/Android may refuse */
+  if(!sim){const bad=e=>{if(!DR.on)return;DR.err={t:e&&e.code===1?"Location is blocked":"Can’t get your location",b:e&&e.code===1?"Allow location for this site in your browser or phone settings, then try again.":"Move somewhere with a clearer signal, or try again."};renderHud()};
+    try{DR.wid=navigator.geolocation.watchPosition(onPos,bad,{enableHighAccuracy:true,maximumAge:4000,timeout:25000})}catch(e){bad(e)}}
+  document.body.classList.add("driving");setSheet(false);S.play=false;S.follow=true;S.fz=3.2;syncFollow();renderHud();
+  if(S.al.notify&&"Notification" in window&&Notification.permission==="default"){try{const r=Notification.requestPermission();r&&r.catch&&r.catch(()=>{})}catch(e){}}
   requestAnimationFrame(()=>{svSize();fxSize();if(S.mode==="google"&&GM.map){if(GM.map.getZoom()<9)GM.map.setZoom(9)}else SV.s=SV.s0*S.fz});
   if(sim){DR.pos={lat:S.route.pts[0].lat,lon:S.route.pts[0].lon};DR.tm.push(setInterval(simStep,200))}
-  else DR.wid=navigator.geolocation.watchPosition(onPos,e=>{DR.toast={title:"Can’t get your location",body:e.message||"Check location permission.",at:Date.now()};renderHud()},{enableHighAccuracy:true,maximumAge:4000,timeout:20000});
   DR.tm.push(setInterval(driveStep,10000),setInterval(refreshLive,6e5),setInterval(()=>{if(!DR.on)return;doFollow();if(S.mode==="google")gCarUpdate();else svRender()},120));
   keepAwake();driveStep()}
 function stopDriving(quiet){DR.tm.forEach(clearInterval);DR.tm=[];if(DR.wid&&navigator.geolocation)navigator.geolocation.clearWatch(DR.wid);DR.wid=0;try{DR.wl&&DR.wl.release()}catch(e){}DR.wl=null;
