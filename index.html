@@ -88,7 +88,8 @@ details[open] summary::before{content:"– "}
 .chip.on{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .hint{margin:10px 0 0;font-size:12px;color:var(--mute)}
 .gbk:hover,.gbk.show{opacity:1}
-.brks .ic{font-size:17px;line-height:1;text-align:center}
+.stops.brks li{grid-template-columns:34px 1fr auto}.brks .ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--fill);color:var(--ink)}
+.bsv{display:block}.hud .nx .bsv{display:inline-block;vertical-align:-3px}.mb .k .bsv{display:inline-block;vertical-align:-2px}
 .brks li{grid-template-columns:22px 1fr auto}
 .bkg .bki{opacity:0;pointer-events:none}.bkg:hover .bki,.bkg.show .bki{opacity:1}
 .gbk{opacity:0;cursor:default;width:28px;height:28px;border-radius:50%;background:#fff;border:1.6px solid #111;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -256,6 +257,16 @@ body.empty .zoomctl{bottom:24px}
   .mtop{left:12px;top:12px}
   .mfx{top:56px;right:12px;flex-direction:column;align-items:flex-end}
   .hw{flex:1}
+  .dock{height:auto;min-height:340px;margin-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .dock .tl{padding:14px 12px 12px}
+  .tlbar{flex-wrap:wrap;gap:10px 12px;padding-left:0;margin-bottom:6px}
+  .ramp{flex:1 1 140px;min-width:0}.ramp i{flex:1;width:auto;min-width:40px}
+  .mchip{margin-right:0}
+  .ctl{order:3;flex:1 1 100%}.ctl .seg{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .ctl .seg button{height:40px;font-size:14px;padding:0 6px;font-weight:700}
+  .ctl .seg button.on{background:var(--blue2);color:#fff}
+  .dock .hw{min-height:230px}
+  .tips li{align-items:flex-start}
 }
 @media (max-width:999px){
   body.driving .mapwrap{position:fixed;inset:0;height:auto;min-height:0}
@@ -480,8 +491,8 @@ function pickStops(R){const out=[{c:R.a,i:0}],sp=Math.max(90,R.D/6);let last=0;
   const c=DB.filter(x=>x.n!==R.a.n&&x.n!==R.b.n).map(x=>{let bi=0,bd=1e9;for(let i=0;i<=R.N;i+=2){const d=hav(x,R.pts[i]);if(d<bd){bd=d;bi=i}}return{c:x,i:bi,d:bd}}).filter(x=>x.d<110&&x.i*R.D/R.N>sp*.6&&(R.N-x.i)*R.D/R.N>sp*.6).sort((p,q)=>p.i-q.i);
   for(const x of c)if((x.i-last)*R.D/R.N>=sp){out.push(x);last=x.i}
   out.push({c:R.b,i:R.N});return out}
-const BKN={bath:"Bathroom",coffee:"Coffee",lunch:"Lunch",dinner:"Dinner",gas:"Gas"},BKI={bath:"🚻",coffee:"☕",lunch:"🍴",dinner:"🍽️",gas:"⛽"},BKP=["dinner","lunch","coffee","gas","bath"];
-const bicon=b=>BKI[BKP.find(k=>b.k.includes(k))],bname=b=>b.k.map(k=>BKN[k]).join(" and "),bsum=T=>T.bk.reduce((s,b)=>s+b.d,0);
+const BKN={bath:"Bathroom",coffee:"Coffee",lunch:"Lunch",dinner:"Dinner",gas:"Gas"},BKI={bath:'<circle cx="7" cy="5" r="1.8"/><path d="M7 8.5v5.5M4.5 10.5h5M5.5 14v6M8.5 14v6"/><circle cx="17" cy="5" r="1.8"/><path d="M17 8.5l-2.6 6h5.2zM15.6 14.5v5.5M18.4 14.5v5.5"/>',coffee:'<path d="M4.5 9h11v5a4 4 0 0 1-4 4h-3a4 4 0 0 1-4-4z"/><path d="M15.5 10H17a2.5 2.5 0 0 1 0 5h-1.5"/><path d="M8 3v3M12 3v3"/>',lunch:'<path d="M5.5 3v6a2.5 2.5 0 0 0 5 0V3M8 3v18"/><path d="M17.5 21V3c-2.6 1.6-3.6 4.2-3.6 7.5h3.6"/>',dinner:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/>',gas:'<path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3.5 21h13M5 10h10"/><path d="M15 8l3 2.2V17a1.6 1.6 0 0 0 3.2 0V9L18 6"/>'},BKP=["dinner","lunch","coffee","gas","bath"];
+const bsv=(k,s=20)=>`<svg class="bsv" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${BKI[k]}</svg>`,bk0=b=>BKP.find(k=>b.k.includes(k)),bicon=b=>bsv(bk0(b)),bname=b=>b.k.map(k=>BKN[k]).join(" and "),bsum=T=>T.bk.reduce((s,b)=>s+b.d,0);
 S.bk={bath:true,coffee:false,lunch:false,dinner:false,gas:true};S.gasMi=250;
 S.bt={coffee:9,lunch:12.5,dinner:18.5};const BTO={coffee:[7,9,10.5],lunch:[11.5,12.5,13.5],dinner:[17.5,18.5,19.5]};
 const hm=h=>{const H=Math.floor(h),m=Math.round((h-H)*60);return((H+11)%12+1)+(m?":"+String(m).padStart(2,"0"):":00")+(H>=12?" PM":" AM")};
@@ -534,7 +545,7 @@ function svDraw(){const R=S.route,T=S.tr;if(!SV.W)return;if(!R||!T){svBase();ret
   let gl="",sg="";for(let i=0;i<R.N;i+=g){const j=Math.min(R.N,i+g),m=Math.min(R.N,i+(g>>1)),v=wx(m,A[m]),a=xy[i],b=xy[j];
     gl+=`<circle cx="${(a[0]+b[0])/2}" cy="${(a[1]+b[1])/2}" r="${10+26*v}" fill="${rgs(v)}" opacity="${.1+.45*v}"/>`;sg+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${rgs(v)}"/>`}
   h+=`${alt}<g filter="url(#bl)">${gl}</g><path d="${d}" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/><g stroke-width="7" stroke-linecap="round">${sg}</g>`;
-  h+=T.bk.map(b=>{const[x,y]=xy[b.i].map(n=>+n.toFixed(1)),sh=DR.on&&DR.nb&&DR.nb.b.i===b.i,tx=`${bname(b)} · ${fmt(b.t0)} · ${Math.round(b.d*60)} min`,w=tx.length*6.8+22;return`<g class="bkg${sh?" show":""}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><g class="bki"><rect x="${(x-w/2).toFixed(1)}" y="${y-46}" width="${w.toFixed(1)}" height="22" rx="11" fill="#111"/><text x="${x}" y="${y-31}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(tx)}</text><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#111" stroke-width="1.6"/><text x="${x}" y="${y+4.6}" text-anchor="middle" font-size="13">${bicon(b)}</text></g></g>`}).join("");
+  h+=T.bk.map(b=>{const[x,y]=xy[b.i].map(n=>+n.toFixed(1)),sh=DR.on&&DR.nb&&DR.nb.b.i===b.i,tx=`${bname(b)} · ${fmt(b.t0)} · ${Math.round(b.d*60)} min`,w=tx.length*6.8+22;return`<g class="bkg${sh?" show":""}"><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><g class="bki"><rect x="${(x-w/2).toFixed(1)}" y="${y-46}" width="${w.toFixed(1)}" height="22" rx="11" fill="#111"/><text x="${x}" y="${y-31}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${esc(tx)}</text><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="#111" stroke-width="1.6"/><svg x="${x-7}" y="${y-7}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${BKI[bk0(b)]}</svg></g></g>`}).join("");
   h+=SL.join("");
   {const cp=carPos(),q=proj(cp.lat,cp.lon),sc=Math.max(.8,Math.min(1.7,.8*SV.s/(SV.s0||SV.s)));h+=`<g transform="translate(${q[0].toFixed(1)} ${q[1].toFixed(1)}) rotate(${cp.hd.toFixed(1)}) scale(${sc.toFixed(2)})"><circle r="30" fill="#3478eb" opacity=".16"/>${CARG}</g>`}
   $("#sv").innerHTML=h;drawRadar()}
@@ -565,7 +576,7 @@ function gDraw(){GM.bsig=null;GM.items.forEach(x=>{if(x.setMap)x.setMap(null);el
   const cd=document.createElement("div");cd.className="gcarw";cd.innerHTML=`<div class="gcr"><svg viewBox="-24 -34 48 68" width="48" height="68">${CARG}</svg></div>`;GM.carEl=cd;GM.car=new GM.AME({map:GM.map,position:ll(R.pts[0]),content:cd,zIndex:50});GM.items.push(GM.car);
   gFit()}
 function gFit(){const R=S.route,b=new google.maps.LatLngBounds();R.pts.forEach(p=>b.extend({lat:p.lat,lng:p.lon}));const P=pads();GM.map.fitBounds(b,{top:P.t,left:P.l,right:P.r,bottom:P.b})}
-function gBreaks(){const T=S.tr,sig=T.bk.map(b=>b.i+b.k.join("")).join("|");if(GM.bsig===sig&&GM.bm){GM.bm.forEach(m=>m.content.classList.toggle("show",!!(DR.on&&DR.nb&&DR.nb.b.i===+m.content.dataset.i)));return}GM.bsig=sig;(GM.bm||[]).forEach(m=>{m.map=null});GM.bm=T.bk.map(b=>{const el=document.createElement("div");el.className="gbk";el.textContent=bicon(b);el.title=`${bname(b)} · ${fmt(b.t0)} · ${Math.round(b.d*60)} min`;el.dataset.i=b.i;const p=S.route.pts[b.i];return new GM.AME({map:GM.map,position:{lat:p.lat,lng:p.lon},content:el,zIndex:5})})}
+function gBreaks(){const T=S.tr,sig=T.bk.map(b=>b.i+b.k.join("")).join("|");if(GM.bsig===sig&&GM.bm){GM.bm.forEach(m=>m.content.classList.toggle("show",!!(DR.on&&DR.nb&&DR.nb.b.i===+m.content.dataset.i)));return}GM.bsig=sig;(GM.bm||[]).forEach(m=>{m.map=null});GM.bm=T.bk.map(b=>{const el=document.createElement("div");el.className="gbk";el.innerHTML=bicon(b);el.title=`${bname(b)} · ${fmt(b.t0)} · ${Math.round(b.d*60)} min`;el.dataset.i=b.i;const p=S.route.pts[b.i];return new GM.AME({map:GM.map,position:{lat:p.lat,lng:p.lon},content:el,zIndex:5})})}
 function gUpdate(){gBreaks();const R=S.route,T=S.tr,A=T.A;GM.seg.forEach(s=>s.pl.setOptions({strokeColor:rgs(wx(s.i,A[s.i]))}));
   S.stops.forEach((s,k)=>{const t=A[s.i],v=wx(s.i,t),T2=wT(s.i,t);GM.chips[k].innerHTML=`<b>${esc(s.c.s)}</b><span><i style="background:${rgs(v)}"></i>${fmt(t)}, ${lbl(v,T2)} ${T2}°</span>`});
   gCarUpdate()}
@@ -722,7 +733,7 @@ $("#go").onclick=plan;
 
 /* ---------- plan ---------- */
 /* ---------- break preferences ---------- */
-function renderMeals(){const el=$("#mblocks");el.innerHTML=["coffee","lunch","dinner"].filter(k=>S.bk[k]).map(k=>`<div class="mb" data-k="${k}"><span class="k">${BKI[k]} ${BKN[k]} around</span><div class="pills">${BTO[k].map(h=>`<button type="button" class="pill${S.bt[k]===h?" on":""}" data-h="${h}">${hm(h)}</button>`).join("")}</div></div>`).join("")}
+function renderMeals(){const el=$("#mblocks");el.innerHTML=["coffee","lunch","dinner"].filter(k=>S.bk[k]).map(k=>`<div class="mb" data-k="${k}"><span class="k">${bsv(k,14)} ${BKN[k]} around</span><div class="pills">${BTO[k].map(h=>`<button type="button" class="pill${S.bt[k]===h?" on":""}" data-h="${h}">${hm(h)}</button>`).join("")}</div></div>`).join("")}
 $("#mblocks").onclick=e=>{const b=e.target.closest(".pill");if(!b)return;const k=b.closest(".mb").dataset.k;S.bt[k]=+b.dataset.h;renderMeals();applyBreaks()};
 function readBreaks(){S.brk=S.bk.bath?+$("#brk").value:0;S.gasMi=+$("#gas").value;S.thr=+$("#tol").value}
 function applyBreaks(){readBreaks();if(!S.route)return;S.rid++;S.ver++;if(S.alts.length>1)evalRoutes(S.dep);buildCost();pickBest();S.tr=trip(S.dep);update();size()}
